@@ -53,3 +53,28 @@ select.ui-select {
 .dark select.ui-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
+
+/* Toasts: close button inside the card on the right, instead of sonner's half-outside top-left circle */
+[data-sonner-toast][data-styled="true"]:has([data-close-button]) {
+  padding-right: 2.75rem;
+}
+[data-sonner-toast] [data-close-button] {
+  left: auto !important;
+  right: 0.625rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  border: 0 !important;
+  border-radius: 0.375rem !important;
+  background: transparent !important;
+  opacity: 0.6;
+}
+[data-sonner-toast] [data-close-button]:hover {
+  opacity: 1;
+  background: color-mix(in oklab, currentColor 12%, transparent) !important;
+}
+[data-sonner-toast] [data-close-button] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
