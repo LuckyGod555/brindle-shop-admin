@@ -148,7 +148,7 @@ export default function OrdersPage() {
               )}
             >
               {s}
-              <span className="rounded-full bg-slate-200 px-1.5 text-xs text-slate-600 tabular-nums dark:bg-slate-700 dark:text-slate-300">{counts[s] ?? 0}</span>
+              <span className="inline-flex h-5 min-w-6 items-center justify-center rounded-full bg-slate-200 px-1.5 text-[11px] leading-none font-semibold text-slate-600 tabular-nums dark:bg-slate-700 dark:text-slate-300">{counts[s] ?? 0}</span>
             </button>
           ))}
         </div>
