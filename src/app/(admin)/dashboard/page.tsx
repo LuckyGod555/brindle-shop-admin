@@ -30,6 +30,8 @@ export default function DashboardPage() {
   const orders = useStore((s) => s.orders);
   const products = useStore((s) => s.products);
   const [range, setRange] = useState<(typeof ranges)[number]>(30);
+  // Hovered category in the donut (or its legend): shown in the donut centre instead of a floating tooltip
+  const [activeCat, setActiveCat] = useState<number | null>(null);
 
   const data = useMemo(() => {
     const end = endOfDay(new Date());
@@ -65,6 +67,8 @@ export default function DashboardPage() {
   );
   const recent = orders.slice(0, 6);
   const categoryTotal = data.byCategory.reduce((s, c) => s + c.value, 0);
+  const share = (v: number) => (categoryTotal ? Math.round((v / categoryTotal) * 100) : 0);
+  const active = activeCat === null ? null : data.byCategory[activeCat];
 
   const kpis = [
     { label: "Revenue", icon: DollarSign, value: formatMoney(data.now.revenue), d: delta(data.now.revenue, data.before.revenue) },
@@ -150,25 +154,55 @@ export default function DashboardPage() {
           <div className="relative mt-2 h-48">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={data.byCategory} dataKey="value" nameKey="name" innerRadius={56} outerRadius={80} paddingAngle={2} stroke="none">
+                <Pie
+                  data={data.byCategory}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius={56}
+                  outerRadius={80}
+                  paddingAngle={2}
+                  stroke="none"
+                  isAnimationActive={false}
+                  onMouseEnter={(_, i) => setActiveCat(i)}
+                  onMouseLeave={() => setActiveCat(null)}
+                >
                   {data.byCategory.map((c, i) => (
-                    <Cell key={c.name} fill={categoryColors[i % categoryColors.length]} />
+                    <Cell
+                      key={c.name}
+                      fill={categoryColors[i % categoryColors.length]}
+                      fillOpacity={activeCat === null || activeCat === i ? 1 : 0.3}
+                      className="cursor-pointer outline-none transition-[fill-opacity]"
+                    />
                   ))}
                 </Pie>
-                <Tooltip formatter={(v) => formatMoney(Number(v))} contentStyle={{ borderRadius: 12, fontSize: 13, color: "#0f172a" }} />
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-xs text-slate-500">Total</span>
-              <span className="font-bold">{formatMoneyCompact(categoryTotal)}</span>
+              {active ? (
+                <>
+                  <span className="max-w-24 truncate text-xs text-slate-500">{active.name}</span>
+                  <span className="font-bold">{formatMoneyCompact(active.value)}</span>
+                  <span className="text-xs text-slate-500 tabular-nums">{share(active.value)}%</span>
+                </>
+              ) : (
+                <>
+                  <span className="text-xs text-slate-500">Total</span>
+                  <span className="font-bold">{formatMoneyCompact(categoryTotal)}</span>
+                </>
+              )}
             </div>
           </div>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-4 space-y-1 text-sm">
             {data.byCategory.map((c, i) => (
-              <li key={c.name} className="flex items-center gap-2">
+              <li
+                key={c.name}
+                className={cn("-mx-2 flex items-center gap-2 rounded-md px-2 py-0.5 transition-colors", activeCat === i && "bg-slate-100 dark:bg-slate-800")}
+                onMouseEnter={() => setActiveCat(i)}
+                onMouseLeave={() => setActiveCat(null)}
+              >
                 <span className="size-2.5 rounded-full" style={{ background: categoryColors[i % categoryColors.length] }} />
                 <span className="flex-1">{c.name}</span>
-                <span className="text-slate-500 tabular-nums">{categoryTotal ? Math.round((c.value / categoryTotal) * 100) : 0}%</span>
+                <span className="text-slate-500 tabular-nums">{share(c.value)}%</span>
               </li>
             ))}
           </ul>
