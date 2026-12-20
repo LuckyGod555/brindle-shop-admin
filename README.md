@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Brindle Admin: E-commerce Dashboard
 
-## Getting Started
+An admin panel for a fictional home-goods store. It covers the things real store back-offices need: analytics, product management with validation, order processing and role-based permissions.
 
-First, run the development server:
+**Live demo:** _coming soon (Vercel)_. Pick any role on the sign-in screen, no password needed.
+
+> Brindle is a fictional brand. All products, orders and customers are generated demo data.
+
+![Dashboard](docs/dashboard-light.png)
+
+## Features
+
+**Dashboard**
+- KPI cards (revenue, orders, average order value, customers) with change versus the previous period
+- Revenue area chart and sales-by-category donut (Recharts)
+- 7 / 30 / 90-day range switch, recent orders, low-stock alerts
+
+**Products**
+- TanStack Table with sorting, pagination, search and filters by category, status and stock
+- Create and edit in a modal form: React Hook Form + Zod, inline errors, SKU format and uniqueness checks
+- Single and bulk delete with confirmation, export of the filtered list to CSV
+- Deep link from the dashboard: `/products?stock=low`
+
+**Orders**
+- Status tabs with live counts, search by order number, customer or email, period filter
+- Side drawer with order details and a status change, toast notifications
+
+**Roles and permissions**
+| | Admin | Manager | Viewer |
+|---|:-:|:-:|:-:|
+| View dashboard, products, orders | ✓ | ✓ | ✓ |
+| Create / edit products | ✓ | ✓ | |
+| Delete products | ✓ | | |
+| Change order status | ✓ | ✓ | |
+| See team page | ✓ | ✓ | |
+| Invite members / change roles | ✓ | | |
+
+Permissions live in one matrix (`src/lib/permissions.ts`). The UI hides actions a role can't perform, and protected pages show an access-denied state. The last admin can't be demoted.
+
+**Also**
+- Dark / light theme, responsive layout with a mobile drawer menu
+- Accessible native `<dialog>` modals (focus trap, Esc to close), keyboard-friendly controls, `aria-sort` on table headers
+- Data persists in `localStorage`; *Reset demo data* in the user menu restores the original dataset
+
+## Screenshots
+
+| Products | Product form validation |
+|---|---|
+| ![Products](docs/products.png) | ![Product form](docs/product-form.png) |
+
+| Order details | Dark theme |
+|---|---|
+| ![Order details](docs/order-details.png) | ![Dark theme](docs/dashboard-dark.png) |
+
+<p align="center"><img src="docs/mobile.png" alt="Mobile layout" width="300" /></p>
+
+## Tech stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS v4 |
+| Tables | TanStack Table v8 |
+| Charts | Recharts |
+| State | Zustand (with `persist`) |
+| Forms | React Hook Form + Zod |
+| UI details | lucide-react icons, sonner toasts, next-themes, date-fns |
+
+## Getting started
+
+Requirements: Node.js 20.9+ and pnpm (or npm).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build: `pnpm build && pnpm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/
+    login/                # role picker
+    (admin)/              # signed-in area, shared AppShell layout
+      dashboard/ products/ orders/ team/
+  components/             # shell (sidebar, header), data-table, ui primitives, status badges
+  lib/
+    seed.ts               # deterministic demo-data generator (products, ~800 orders, team)
+    store.ts              # Zustand store + actions, persisted to localStorage
+    permissions.ts        # role → action matrix
+```
 
-## Learn More
+### Why there is no backend
 
-To learn more about Next.js, take a look at the following resources:
+The demo has to work as a public link with zero setup, so data is generated in the browser and stored locally. The store's actions (`addProduct`, `setOrderStatus`, …) are the only place that mutates data, so swapping them for API calls (REST, tRPC or Supabase) wouldn't touch the UI components.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repository on [Vercel](https://vercel.com/new); no environment variables are needed.
