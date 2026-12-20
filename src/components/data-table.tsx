@@ -75,7 +75,7 @@ export function DataTable<T>({
                 key={row.id}
                 onClick={onRowClick ? () => onRowClick(row.original) : undefined}
                 className={cn(
-                  "transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40",
+                  "transition-[background-color] hover:bg-slate-50 dark:hover:bg-slate-800/40",
                   row.getIsSelected() && "bg-brand-50/60 dark:bg-brand-500/5",
                   onRowClick && "cursor-pointer",
                 )}
