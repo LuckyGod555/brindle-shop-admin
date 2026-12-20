@@ -116,13 +116,19 @@ export function Dialog({
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      // showModal() focuses the first focusable element (the Close button) and React's autoFocus ran before the
+      // dialog was shown, so move focus ourselves: the field marked data-autofocus, else the dialog itself.
+      (d.querySelector<HTMLElement>("[data-autofocus]") ?? d).focus();
+    }
     if (!open && d.open) d.close();
   }, [open]);
 
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -130,7 +136,7 @@ export function Dialog({
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-labelledby="dialog-title"
       className={cn(
-        "bg-white p-0 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100",
+        "bg-white p-0 text-slate-900 shadow-2xl outline-none dark:bg-slate-900 dark:text-slate-100",
         side === "center"
           ? "dialog-modal m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl"
           : "dialog-drawer my-0 mr-0 ml-auto h-dvh max-h-dvh w-full max-w-md",

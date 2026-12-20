@@ -74,7 +74,7 @@ function ProductForm({
   return (
     <form onSubmit={handleSubmit((v) => onSubmit(v))} noValidate className="space-y-4">
       <Field label="Product name" htmlFor="pf-name" error={errors.name?.message}>
-        <Input id="pf-name" autoFocus invalid={!!errors.name} aria-describedby={describedBy("name")} placeholder="Oak Side Table" {...register("name")} />
+        <Input id="pf-name" data-autofocus invalid={!!errors.name} aria-describedby={describedBy("name")} placeholder="Oak Side Table" {...register("name")} />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="SKU" htmlFor="pf-sku" error={errors.sku?.message} hint="Format: ABC-1234">

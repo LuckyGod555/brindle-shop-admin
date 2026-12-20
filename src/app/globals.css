@@ -78,3 +78,68 @@ select.ui-select {
   width: 0.875rem;
   height: 0.875rem;
 }
+
+/* Select dropdown styled like the rest of the UI where the browser supports customizable <select>
+   (Chrome/Edge 135+). It stays a native <select>, so forms, keyboard and screen readers are unchanged;
+   other browsers keep their native list. */
+@supports (appearance: base-select) {
+  select.ui-select,
+  select.ui-select::picker(select) {
+    appearance: base-select;
+  }
+  select.ui-select {
+    display: flex;
+    align-items: center;
+  }
+  select.ui-select::picker-icon {
+    display: none; /* we draw our own chevron */
+  }
+  select.ui-select::picker(select) {
+    margin-block: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-slate-200);
+    border-radius: 0.75rem;
+    background: white;
+    color: var(--color-slate-900);
+    box-shadow: 0 10px 30px -10px rgb(15 23 42 / 0.25);
+    font-size: 0.875rem;
+  }
+  select.ui-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  select.ui-select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--color-brand-600);
+  }
+  select.ui-select option:hover,
+  select.ui-select option:focus-visible {
+    background: var(--color-slate-100);
+    outline: none;
+  }
+  select.ui-select option:checked {
+    font-weight: 500;
+    color: var(--color-brand-700);
+  }
+  .dark select.ui-select::picker(select) {
+    border-color: var(--color-slate-700);
+    background: var(--color-slate-900);
+    color: var(--color-slate-100);
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6);
+  }
+  .dark select.ui-select option:hover,
+  .dark select.ui-select option:focus-visible {
+    background: var(--color-slate-800);
+  }
+  .dark select.ui-select option:checked {
+    color: var(--color-brand-400);
+  }
+  .dark select.ui-select option::checkmark {
+    color: var(--color-brand-400);
+  }
+}
