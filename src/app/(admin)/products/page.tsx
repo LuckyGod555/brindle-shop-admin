@@ -94,7 +94,7 @@ function Products() {
                   onClick={(e) => e.stopPropagation()}
                 />
               ),
-              meta: { className: "w-10" },
+              meta: { className: "w-11" },
             } satisfies ColumnDef<Product>,
           ]
         : []),
@@ -107,16 +107,17 @@ function Products() {
             <p className="text-xs text-slate-500">{row.original.sku}</p>
           </div>
         ),
+        meta: { grow: true },
       },
-      { accessorKey: "category", header: "Category", meta: { className: "hidden md:table-cell" } },
-      { accessorKey: "price", header: "Price", cell: ({ getValue }) => <span className="tabular-nums">{formatMoney(getValue<number>())}</span>, meta: { className: "text-right" } },
-      { accessorKey: "stock", header: "Stock", cell: ({ getValue }) => <StockBadge stock={getValue<number>()} /> },
-      { accessorKey: "status", header: "Status", cell: ({ getValue }) => <ProductStatusBadge status={getValue<Product["status"]>()} />, meta: { className: "hidden sm:table-cell" } },
+      { accessorKey: "category", header: "Category", meta: { className: "hidden w-28 md:table-cell lg:hidden xl:table-cell" } },
+      { accessorKey: "price", header: "Price", cell: ({ getValue }) => <span className="tabular-nums">{formatMoney(getValue<number>())}</span>, meta: { className: "w-24 text-right" } },
+      { accessorKey: "stock", header: "Stock", cell: ({ getValue }) => <StockBadge stock={getValue<number>()} />, meta: { className: "w-30" } },
+      { accessorKey: "status", header: "Status", cell: ({ getValue }) => <ProductStatusBadge status={getValue<Product["status"]>()} />, meta: { className: "hidden w-26 sm:table-cell" } },
       {
         accessorKey: "createdAt",
         header: "Added",
         cell: ({ getValue }) => <span className="text-slate-500">{format(new Date(getValue<string>()), "MMM d, yyyy")}</span>,
-        meta: { className: "hidden xl:table-cell" },
+        meta: { className: "hidden w-30 xl:table-cell" },
       },
       ...(canEdit || canDelete
         ? [
@@ -146,7 +147,7 @@ function Products() {
                   )}
                 </div>
               ),
-              meta: { className: "text-right" },
+              meta: { className: "w-26 text-right" },
             } satisfies ColumnDef<Product>,
           ]
         : []),
@@ -280,7 +281,8 @@ function Products() {
           </div>
         )}
 
-        <DataTable table={table} />
+        {/* With row actions the table needs ~32rem; below that it scrolls instead of squeezing the fixed columns */}
+        <DataTable table={table} className={canEdit || canDelete ? "min-w-lg" : undefined} />
         <Pagination table={table} />
       </Card>
 

@@ -62,7 +62,7 @@ export default function OrdersPage() {
 
   const columns = useMemo<ColumnDef<Order>[]>(
     () => [
-      { accessorKey: "number", header: "Order", cell: ({ getValue }) => <span className="font-medium">#{getValue<number>()}</span> },
+      { accessorKey: "number", header: "Order", cell: ({ getValue }) => <span className="font-medium">#{getValue<number>()}</span>, meta: { className: "w-19 sm:w-24" } },
       {
         id: "customer",
         accessorFn: (o) => o.customer.name,
@@ -73,21 +73,22 @@ export default function OrdersPage() {
             <p className="hidden text-xs text-slate-500 sm:block">{row.original.customer.email}</p>
           </div>
         ),
+        meta: { grow: true },
       },
       {
         accessorKey: "createdAt",
         header: "Date",
         cell: ({ getValue }) => <span className="text-slate-500">{format(new Date(getValue<string>()), "MMM d, HH:mm")}</span>,
-        meta: { className: "hidden md:table-cell" },
+        meta: { className: "hidden w-32 md:table-cell" },
       },
       {
         id: "items",
         accessorFn: (o) => o.items.reduce((s, i) => s + i.qty, 0),
         header: "Items",
-        meta: { className: "hidden xl:table-cell" },
+        meta: { className: "hidden w-20 xl:table-cell" },
       },
-      { accessorKey: "status", header: "Status", cell: ({ getValue }) => <OrderStatusBadge status={getValue<OrderStatus>()} /> },
-      { accessorKey: "total", header: "Total", cell: ({ getValue }) => <span className="font-medium tabular-nums">{formatMoney(getValue<number>())}</span>, meta: { className: "text-right" } },
+      { accessorKey: "status", header: "Status", cell: ({ getValue }) => <OrderStatusBadge status={getValue<OrderStatus>()} />, meta: { className: "w-22 sm:w-28" } },
+      { accessorKey: "total", header: "Total", cell: ({ getValue }) => <span className="font-medium tabular-nums">{formatMoney(getValue<number>())}</span>, meta: { className: "w-22 text-right sm:w-28" } },
     ],
     [],
   );

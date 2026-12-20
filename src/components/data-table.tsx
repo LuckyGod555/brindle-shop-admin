@@ -10,15 +10,28 @@ declare module "@tanstack/react-table" {
   interface ColumnMeta<TData, TValue> {
     /** Extra classes for th/td, e.g. "hidden md:table-cell" or "text-right" */
     className?: string;
+    /** The main column: takes all free width and may wrap, so the other (fixed-width) columns never shift when sorting or paging */
+    grow?: boolean;
   }
 }
 
-export function DataTable<T>({ table, onRowClick, emptyText = "No results match your filters." }: { table: Table<T>; onRowClick?: (row: T) => void; emptyText?: string }) {
+export function DataTable<T>({
+  table,
+  onRowClick,
+  emptyText = "No results match your filters.",
+  className,
+}: {
+  table: Table<T>;
+  onRowClick?: (row: T) => void;
+  emptyText?: string;
+  /** Classes for the <table>, e.g. a min-width so narrow screens scroll instead of squeezing columns */
+  className?: string;
+}) {
   const rows = table.getRowModel().rows;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <thead className="border-b border-slate-200 bg-slate-50/80 text-xs text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+      <table className={cn("w-full table-fixed text-left text-sm", className)}>
+        <thead className="border-b border-slate-200 bg-slate-50/80 text-[11px] text-slate-500 uppercase sm:text-xs dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
           {table.getHeaderGroups().map((hg) => (
             <tr key={hg.id}>
               {hg.headers.map((h) => {
@@ -28,16 +41,16 @@ export function DataTable<T>({ table, onRowClick, emptyText = "No results match 
                     key={h.id}
                     scope="col"
                     aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}
-                    className={cn("px-3 py-3 font-medium whitespace-nowrap first:pl-4 last:pr-4", h.column.columnDef.meta?.className)}
+                    className={cn("px-2 py-3 font-medium whitespace-nowrap first:pl-3 last:pr-3 sm:px-3 sm:first:pl-4 sm:last:pr-4", h.column.columnDef.meta?.className)}
                   >
                     {h.isPlaceholder ? null : h.column.getCanSort() ? (
                       <button
                         type="button"
                         onClick={h.column.getToggleSortingHandler()}
-                        className="inline-flex items-center gap-1 uppercase hover:text-slate-900 dark:hover:text-white"
+                        className="inline-flex items-center gap-0.5 uppercase hover:text-slate-900 sm:gap-1 dark:hover:text-white"
                       >
                         {flexRender(h.column.columnDef.header, h.getContext())}
-                        {sorted === "asc" ? <ArrowUp className="size-3.5" /> : sorted === "desc" ? <ArrowDown className="size-3.5" /> : <ChevronsUpDown className="size-3.5 opacity-40" />}
+                        {sorted === "asc" ? <ArrowUp className="size-3 sm:size-3.5" /> : sorted === "desc" ? <ArrowDown className="size-3 sm:size-3.5" /> : <ChevronsUpDown className="hidden size-3.5 opacity-40 sm:block" />}
                       </button>
                     ) : (
                       flexRender(h.column.columnDef.header, h.getContext())
@@ -68,7 +81,7 @@ export function DataTable<T>({ table, onRowClick, emptyText = "No results match 
                 )}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className={cn("px-3 py-3 whitespace-nowrap first:pl-4 last:pr-4", cell.column.columnDef.meta?.className)}>
+                  <td key={cell.id} className={cn("px-2 py-3 first:pl-3 last:pr-3 sm:px-3 sm:first:pl-4 sm:last:pr-4", cell.column.columnDef.meta?.grow ? "sm:min-w-36" : "whitespace-nowrap", cell.column.columnDef.meta?.className)}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
