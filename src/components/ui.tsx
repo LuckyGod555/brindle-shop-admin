@@ -49,7 +49,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
   { className, invalid, ...props },
   ref,
 ) {
-  return <select ref={ref} aria-invalid={invalid || undefined} className={cn(control, controlBorder(invalid), "pr-8", className)} {...props} />;
+  return <select ref={ref} aria-invalid={invalid || undefined} className={cn(control, controlBorder(invalid), "ui-select pr-9", className)} {...props} />;
 });
 
 export function Field({ label, htmlFor, error, children, hint }: { label: string; htmlFor: string; error?: string; hint?: string; children: ReactNode }) {
