@@ -2,7 +2,7 @@
 
 An admin panel for a fictional home-goods store. It covers the things real store back-offices need: analytics, product management with validation, order processing and role-based permissions.
 
-**Live demo:** https://luckygod555.github.io/brindle-shop-admin/. Pick any role on the sign-in screen, no password needed.
+**Live demo:** https://brindle-shop-admin.vercel.app. Pick any role on the sign-in screen, no password needed.
 
 > Brindle is a fictional brand. All products, orders and customers are generated demo data.
 
@@ -98,4 +98,4 @@ The demo has to work as a public link with zero setup, so data is generated in t
 
 ## Deploy
 
-The app is exported as static files and published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The same code also deploys to Vercel with no changes: the Pages settings switch on only when `GITHUB_PAGES=true`.
+Hosted on Vercel: https://brindle-shop-admin.vercel.app. It needs no environment variables or database.
